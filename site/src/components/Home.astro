@@ -52,6 +52,8 @@ const jsonLd = JSON.stringify({
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{t.title}</title>
+{/* Proves ownership to Google Search Console; removing it drops the verification. */}
+<meta name="google-site-verification" content="B5cZ4fbUfPCZveW3_05jFig9nlkEYikPrFDge-wifWk">
 <meta name="description" content={t.description}>
 {pageUrl && <link rel="canonical" href={pageUrl} />}
 <meta property="og:type" content="website">
