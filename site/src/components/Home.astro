@@ -30,6 +30,21 @@ const alternates = Astro.site
 // Link previews (Messenger, X, Discord) need absolute URLs; the 1200x630 cards in public/ come from tools/make_og_images.py.
 const pageUrl = Astro.site ? new URL(path(locale), Astro.site).href : undefined;
 const ogImage = Astro.site ? new URL(`${base}/${locale === "en" ? "og" : `og-${locale}`}.png`, Astro.site).href : undefined;
+// Tells search engines that eyeokuri is the name of a free Windows app.
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "eyeokuri",
+  description: t.description,
+  url: pageUrl,
+  image: ogImage,
+  inLanguage: t.lang,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Windows",
+  downloadUrl: SETUP_URL,
+  sameAs: REPO,
+  offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+});
 ---
 <!doctype html>
 <html lang={t.lang}>
@@ -38,6 +53,7 @@ const ogImage = Astro.site ? new URL(`${base}/${locale === "en" ? "og" : `og-${l
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{t.title}</title>
 <meta name="description" content={t.description}>
+{pageUrl && <link rel="canonical" href={pageUrl} />}
 <meta property="og:type" content="website">
 <meta property="og:title" content={t.title}>
 <meta property="og:description" content={t.ogDescription}>
@@ -56,6 +72,7 @@ const ogImage = Astro.site ? new URL(`${base}/${locale === "en" ? "og" : `og-${l
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=JetBrains+Mono:wght@500&display=swap">
+<script type="application/ld+json" is:inline set:html={jsonLd}></script>
 </head>
 <body
   id="home"

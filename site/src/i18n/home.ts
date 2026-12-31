@@ -39,8 +39,8 @@ export const home: Record<string, HomeText> = {
   en: {
     lang: "en",
     langName: "English",
-    title: "eyeokuri: Blink. Next line.",
-    description: "Read your visual novel hands‑free. eyeokuri turns a blink into the Enter key.",
+    title: "eyeokuri: hands-free visual novel reading by blinking",
+    description: "Read your visual novel hands-free. eyeokuri turns a blink into the Enter key.",
     ogDescription:
       "Read your visual novel hands-free. Blink to advance the text, shake your head to pause. Free, open source, and nothing leaves your PC.",
     keywords: "visual novel, hands-free, blink to advance, webcam, eye control, accessibility, auto advance",
@@ -115,7 +115,7 @@ export const home: Record<string, HomeText> = {
   "zh-tw": {
     lang: "zh-TW",
     langName: "繁體中文",
-    title: "eyeokuri：眨眼，下一句。",
+    title: "eyeokuri：眨眼翻頁，不用動手讀視覺小說",
     description: "不用動手也能讀視覺小說。eyeokuri 把你的眨眼變成 Enter 鍵。",
     ogDescription:
       "不用動手也能讀視覺小說：眨眼跳下一句，搖頭暫停。免費、開源，資料完全不會離開你的電腦。",
@@ -191,7 +191,7 @@ export const home: Record<string, HomeText> = {
   ja: {
     lang: "ja",
     langName: "日本語",
-    title: "eyeokuri:まばたきで、次のセリフへ。",
+    title: "eyeokuri:まばたきでビジュアルノベルを手ぶらで読む",
     description: "ビジュアルノベルを手ぶらで。eyeokuriはまばたきをEnterキーに変えます。",
     ogDescription:
       "ビジュアルノベルを手ぶらで読もう。まばたきで次のセリフへ、首を振って一時停止。無料のオープンソースで、カメラ映像はPCの外に出ません。",
